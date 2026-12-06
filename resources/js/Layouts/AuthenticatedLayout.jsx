@@ -43,17 +43,17 @@ export default function AuthenticatedLayout({ header, children }) {
         // Admin & Landlord
         { routeLink: "dashboard", label: "Dashboard", icon: LayoutDashboard, auth: ['admin', 'landlord'] },
         { routeLink: "houses.index", label: "House", icon: HousePlus, auth: ['admin', 'landlord'] },
-        { routeLink: "houses.index", label: "Floors and Room", icon: Layers2, auth: ['admin', 'landlord'] },
+        // { routeLink: "houses.index", label: "Floors and Room", icon: Layers2, auth: ['admin', 'landlord'] },
         { routeLink: "tenants.index", label: "Tenants", icon: Users, auth: ['admin', 'landlord'] },
         { routeLink: "bookings.index", label: "Booking", icon: NotepadText, auth: ['admin', 'landlord'] },
         { routeLink: "bills.index", label: "Bills & Payment", icon: Banknote, auth: ['admin', 'landlord'] },
-        { routeLink: "houses.index", label: "Settings", icon: Settings, auth: ['admin', 'landlord'] },
+        // { routeLink: "houses.index", label: "Settings", icon: Settings, auth: ['admin', 'landlord'] },
 
         // Tenant
         { routeLink: "dashboard", label: "Dashboard", icon: LayoutDashboard, auth: ['tenant'] },
         { routeLink: "tenant.booking", label: "My Booking", icon: NotepadText, auth: ['tenant'] },
         { routeLink: "tenant.bills.payments", label: "Bills & Payments", icon: ReceiptIcon, auth: ['tenant'] },
-        { routeLink: "tenant.booking", label: "Manage Profile", icon: UserPenIcon, auth: ['tenant'] },
+        // { routeLink: "tenant.booking", label: "Manage Profile", icon: UserPenIcon, auth: ['tenant'] },
     ];
 
     useEffect(() => {
@@ -146,6 +146,17 @@ export default function AuthenticatedLayout({ header, children }) {
                                                         }}
                                                     >
                                                         Logout
+                                                    </DropdownMenuItem>
+                                                    <DropdownMenuItem
+                                                        onSelect={(e) => {
+                                                            e.preventDefault();
+                                                        }}
+                                                    >
+                                                        <Link
+                                                            href={route('profile.edit')}
+                                                        >
+                                                        Profile
+                                                        </Link>
                                                     </DropdownMenuItem>
                                                    
                                                 </DropdownMenuContent>

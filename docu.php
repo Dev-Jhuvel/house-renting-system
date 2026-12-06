@@ -13,3 +13,8 @@
 // SEPT 19
 # TODO: Implement the ActionDropdown DONE
 # TODO: Add amenities
+
+// DEC 6
+# TODO: show deposit history
+# TODO: Generate Receipts and Documents
+# instead of card use tables

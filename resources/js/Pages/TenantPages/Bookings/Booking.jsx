@@ -87,10 +87,10 @@ function HouseRoomCard({booking}){
         },
     ];
     const room_amenities = [
-        {
-            icon: Fan,
-            label: "Air Conditioning"
-        },
+        // {
+        //     icon: Fan,
+        //     label: "Air Conditioning"
+        // },
         {
             icon: ShowerHead,
             label: "Own Bathroom"

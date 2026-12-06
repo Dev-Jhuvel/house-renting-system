@@ -101,7 +101,7 @@ export default function HouseIndex({ houses }) {
                 </div>
             </div>
             <div className="flex-1 overflow-y-auto">
-                <div className={`grid grid-cols-1 ${state === 'collapsed' ? 'grid-cols-4' : 'grid-cols-3'}  gap-8 py-4 px-3 overflow-scroll pb-5 h-full`}>
+                <div className={`grid grid-cols-1 ${state === 'collapsed' ? 'grid-cols-4' : 'grid-cols-3'}  gap-8 py-4 px-3 pb-5 h-full`}>
                     {houses &&
                         houses.map((house) => (
                             <HouseCard house={house} key={house.id} />

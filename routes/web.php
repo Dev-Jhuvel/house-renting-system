@@ -33,7 +33,6 @@ Route::middleware('auth')->get('/dashboard', function(){
         'landlord', 'admin' => app(AdminDashboardController::class)->index(),
         default => abort(403)
     };
-   
 })->name('dashboard');
     
 Route::middleware(['auth', 'role:tenant'])->group(function(){
@@ -50,10 +49,6 @@ Route::middleware(['auth', 'role:tenant'])->group(function(){
 });
 
 Route::middleware(['auth', 'role:landlord,admin'])->group(function () {
-
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::resource('houses', HouseController::class);
     Route::resource('rooms', RoomController::class);
@@ -75,5 +70,13 @@ Route::middleware(['auth', 'role:landlord,admin'])->group(function () {
     Route::patch('payments/{payment}/approve', [PaymentController::class, 'approve'])->name('payments.approve');
     Route::patch('payments/{payment}/reject', [PaymentController::class, 'reject'])->name('payments.reject');
 });
+
+Route::middleware(['auth', 'role:landlord,admin,tenant'])->group(function(){
+    #Profile
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
 
 require __DIR__ . '/auth.php';

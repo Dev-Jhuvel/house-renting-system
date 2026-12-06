@@ -77,7 +77,7 @@ export default function Dashboard({ tenant }) {
         {
             color: "red",
             icon: Wallet,
-            badge: booking.status,
+            badge: '',
             label: "OUTSTANDING BALANCE",
             title: pesoFormatter(booking?.balance),
             footer: unpaid_bills_count > 0 ? `${unpaid_bills_count} unpaid ${unpaid_bills_keyword}` : 'No Unpaid Bill',
@@ -85,7 +85,7 @@ export default function Dashboard({ tenant }) {
         {
             color: "green",
             icon: PiggyBank,
-            badge: booking.status,
+            badge: '',
             label: "REMAINING DEPOSIT",
             title: pesoFormatter(booking?.total_deposit),
             footer: deposit_count > 0 ? `${deposit_count} ${deposit_keyword}` : 'No Deposit',
@@ -211,8 +211,8 @@ function DashboardCard({ card }) {
                             {toTitleCase(card.badge)}
                         </Badge>
                     </div>
-                    <h3 className="font-bold text-gray-500">{card.label}</h3>
-                    <CardTitle>{card.title}</CardTitle>
+                    <h3 className="font-bold text-gray-300">{card.label}</h3>
+                    <CardTitle className="font-normal">{card.title}</CardTitle>
                 </CardHeader>
                 <CardFooter>
                     <p className={`font-extrabold ${textColor}`}>
@@ -233,9 +233,11 @@ function QuickActionCard() {
                 </CardTitle>
             </CardHeader>
             <CardContent className="flex flex-col gap-2">
-                <Button variant="outline" className="text-primary">
-                    <CreditCard /> Pay Bill
-                </Button>
+                <Link href={route('tenant.bills.payments')}>
+                    <Button variant="outline" className="text-primary w-full">
+                        <CreditCard /> Pay Bills
+                    </Button>
+                </Link>
                 <Button variant="ghost" className="text-white bg-red-500">
                     <MessageSquareTextIcon /> Landlord
                 </Button>
