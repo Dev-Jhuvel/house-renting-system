@@ -37,10 +37,14 @@ class PaymentService
         }
     }
 
-    public function submit(array $data, Collection $bills): void
+    public function submit(array $data, Collection|Bill $bills): void
     {
         try {
             $this->dbRepository->beginTrans();
+
+            if ($bills instanceof Bill) {
+                $bills = collect([$bills]);
+            }
             
             $total_amount = $bills->sum('amount');
 

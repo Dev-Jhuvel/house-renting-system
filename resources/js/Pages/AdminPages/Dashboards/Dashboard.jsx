@@ -132,7 +132,7 @@ export default function Dashboard({data}) {
                             Dashboard Overview
                         </h1>
                     </div>
-                    <div className="grid grid-cols-4 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                         {cards_data.map((data, key) => (
                             <DashboardCard key={key} data={data} />
                         ))}

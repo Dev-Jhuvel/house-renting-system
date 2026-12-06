@@ -30,8 +30,8 @@ export default function PaymentDialog({
     const user = usePage().props.auth.user;
     
     const processes = {
-        record: 'Recording',
-        submit: 'Submitting'
+        Record: 'Recording',
+        Submit: 'Submitting'
     };
     const process = `${processes[method]}...`;
     const payment_types = ["Cash", "Gcash", "Bank Transfer"];
